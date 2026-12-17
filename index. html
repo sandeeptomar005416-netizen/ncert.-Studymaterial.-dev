@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 6–9 NCERT Study Hub</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --pdf: #dc2626;
+      --video: #9333ea;
+      --notes: #059669;
+      --key: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Section Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.15s;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Filters */
+    .filters {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 2fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .filters {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    /* Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #e0e7ff;
+      color: #1e40af;
+    }
+
+    .badge.subject {
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .btn-link {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--primary);
+      transition: opacity 0.15s;
+    }
+
+    .btn-link:hover {
+      opacity: 0.9;
+    }
+
+    .btn-pdf { background: var(--pdf); }
+    .btn-video { background: var(--video); }
+    .btn-notes { background: var(--notes); }
+    .btn-key { background: var(--key); }
+
+    .empty {
+      text-align: center;
+      padding: 40px 16px;
+      background: var(--surface);
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Class 6–9 NCERT Study Hub</h1>
+    <p>NCERT PDFs • Videos • Chapter Notes • Answer Keys</p>
+  </header>
+
+  <main class="container">
+    <!-- 4 Main Sections -->
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="pdf">📄 NCERT PDFs</button>
+      <button class="tab-btn" data-tab="video">🎥 Videos</button>
+      <button class="tab-btn" data-tab="notes">📝 Notes</button>
+      <button class="tab-btn" data-tab="key">✅ Answer Keys</button>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+      <select id="classFilter" aria-label="Filter by class">
+        <option value="all">All Classes (6–9)</option>
+        <option value="6">Class 6</option>
+        <option value="7">Class 7</option>
+        <option value="8">Class 8</option>
+        <option value="9">Class 9</option>
+      </select>
+
+      <select id="subjectFilter" aria-label="Filter by subject">
+        <option value="all">All Subjects</option>
+        <option value="Maths">Maths</option>
+        <option value="Science">Science</option>
+        <option value="English">English</option>
+        <option value="Hindi">Hindi</option>
+        <option value="Social Science">Social Science</option>
+      </select>
+
+      <input type="text" id="searchInput" placeholder="Search chapter name or number..." />
+    </div>
+
+    <!-- Dynamic Content Area -->
+    <div id="contentGrid" class="grid"></div>
+  </main>
+
+  <footer>
+    Built for easy Class 6–9 revision • Replace sample links with your NCERT / Drive / YouTube links
+  </footer>
+
+  <script>
+    // =========================================================================
+    // STUDY DATA: Add as many classes, subjects, and chapters as you want below!
+    // Each item supports:
+    //   pdf   -> Official NCERT / Google Drive PDF link
+    //   video -> YouTube or video lecture link
+    //   notes -> Notes PDF / Google Docs link
+    //   key   -> Answer Key PDF / Solutions link
+    // =========================================================================
+    const STUDY_DATA = [
+      // CLASS 6
+      {
+        class: "6",
+        subject: "Maths",
+        chapter: "Ch 1: Patterns in Mathematics",
+        description: "NCERT textbook chapter, video lesson, summary notes & solutions.",
+        pdf: "https://ncert.nic.in/textbook.php",
+        video: "https://www.youtube.com/results?search_query=class+6+maths+chapter+1+ncert",
+        notes: "#replace-with-class6-maths-ch1-notes-link",
+        key: "#replace-with-class6-maths-ch1-answer-key"
+      },
+      {
+        class: "6",
+        subject: "Science",
+        chapter: "Ch 1: The Wonderful World of Science",
+        description: "Introductory chapter covering observation and scientific curiosity.",
+        pdf: "https://ncert.nic.in/textbook.php",
+        video: "https://www.youtube.com/results?search_query=class+6+science+chapter+1+ncert",
+        notes: "#replace-with-class6-science-ch1-notes-link",
+        key: "#replace-with-class6-science-ch1-answer-key"
+      },
+
+      // CLASS 7
+      {
+        class: "7",
+        subject: "Maths",
+        chapter: "Ch 1: Integers",
+        description: "Properties of addition, subtraction, multiplication, and division.",
+        pdf: "https://ncert.nic.in/textbook.php",
+        video: "https://www.youtube.com/results?search_query=class+7+maths+integers+ncert",
+        notes: "#replace-with-class7-maths-ch1-notes-link",
+        key: "#replace-with-class7-maths-ch1-answer-key"
+      },
+      {
+        class: "7",
+        subject: "Science",
+        chapter: "Ch 1: Nutrition in Plants",
+        description: "Photosynthesis, autotrophic and heterotrophic nutrition.",
+        pdf: "https://ncert.nic.in/textbook.php",
+        video: "https://www.youtube.com/results?search_query=class+7+science+nutrition+in+plants",
+        notes: "#replace-with-class7-science-ch1-notes-link",
+        key: "#replace-with-class7-science-ch1-answer-key"
+      },
+
+      // CLASS 8
+      {
+        class: "8",
+        subject: "Maths",
+        chapter: "Ch 1: Rational Numbers",
+        description: "Properties of rational numbers and number line representation.",
+        pdf: "https://ncert.nic.in/textbook.php",
+        video: "https://www.youtube.com/results?search_query=class+8+maths+rational+numbers",
+        notes: "#replace-with-class8-maths-ch1-notes-link",
+        key: "#replace-with-class8-maths-ch1-answer-key"
+      },
+      {
+        class: "8",
+        subject: "Social Science",
+        chapter: "History Ch 1: How, When and Where",
+        description: "Understanding dates, colonial records, and modern Indian history.",
+        pdf: "https://ncert.nic.in/textbook.php",
+        video: "https://www.youtube.com/results?search_query=class+8+history+chapter+1+ncert",
+        notes: "#replace-with-class8-sst-ch1-notes-link",
+        key: "#replace-with-class8-sst-ch1-answer-key"
+      },
+
+      // CLASS 9
+      {
+        class: "9",
+        subject: "Maths",
+        chapter: "Ch 1: Number Systems",
+        description: "Irrational numbers, real numbers, and laws of exponents.",
+        pdf: "https://ncert.nic.in/textbook.php",
+        video: "https://www.youtube.com/results?search_query=class+9+maths+number+systems",
+        notes: "#replace-with-class9-maths-ch1-notes-link",
+        key: "#replace-with-class9-maths-ch1-answer-key"
+      },
+      {
+        class: "9",
+        subject: "Science",
+        chapter: "Ch 1: Matter in Our Surroundings",
+        description: "States of matter, evaporation, and effect of temperature/pressure.",
+        pdf: "https://ncert.nic.in/textbook.php",
+        video: "https://www.youtube.com/results?search_query=class+9+science+matter+in+our+surroundings",
+        notes: "#replace-with-class9-science-ch1-notes-link",
+        key: "#replace-with-class9-science-ch1-answer-key"
+      },
+      {
+        class: "9",
+        subject: "English",
+        chapter: "Beehive Ch 1: The Fun They Had",
+        description: "Full chapter reading, summary notes, and question answers.",
+        pdf: "https://ncert.nic.in/textbook.php",
+        video: "https://www.youtube.com/results?search_query=class+9+english+the+fun+they+had",
+        notes: "#replace-with-class9-english-ch1-notes-link",
+        key: "#replace-with-class9-english-ch1-answer-key"
+      }
+    ];
+
+    // Tab metadata
+    const TAB_INFO = {
+      pdf:   { label: "Open NCERT PDF", btnClass: "btn-pdf" },
+      video: { label: "Watch Video",    btnClass: "btn-video" },
+      notes: { label: "Open Notes",     btnClass: "btn-notes" },
+      key:   { label: "View Answer Key",btnClass: "btn-key" }
+    };
+
+    let activeTab = "pdf";
+
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const classFilter = document.getElementById("classFilter");
+    const subjectFilter = document.getElementById("subjectFilter");
+    const searchInput = document.getElementById("searchInput");
+    const contentGrid = document.getElementById("contentGrid");
+
+    function render() {
+      const cls = classFilter.value;
+      const sub = subjectFilter.value;
+      const q = searchInput.value.trim().toLowerCase();
+
+      const filtered = STUDY_DATA.filter(item => {
+        const matchClass = cls === "all" || item.class === cls;
+        const matchSubject = sub === "all" || item.subject === sub;
+        const matchSearch =
+          !q ||
+          item.chapter.toLowerCase().includes(q) ||
+          item.subject.toLowerCase().includes(q) ||
+          ("class " + item.class).includes(q);
+        return matchClass && matchSubject && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        contentGrid.innerHTML = `<div class="empty">No chapters found for this filter. Try changing Class, Subject, or Search.</div>`;
+        return;
+      }
+
+      const info = TAB_INFO[activeTab];
+
+      contentGrid.innerHTML = filtered.map(item => `
+        <article class="card">
+          <div>
+            <div class="badges">
+              <span class="badge">Class ${item.class}</span>
+              <span class="badge subject">${item.subject}</span>
+            </div>
+            <h3>${item.chapter}</h3>
+            <p>${item.description}</p>
+          </div>
+          <a href="${item[activeTab]}" target="_blank" rel="noopener noreferrer" class="btn-link ${info.btnClass}">
+            ${info.label} →
+          </a>
+        </article>
+      `).join("");
+    }
+
+    // Event listeners
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTab = btn.dataset.tab;
+        render();
+      });
+    });
+
+    classFilter.addEventListener("change", render);
+    subjectFilter.addEventListener("change", render);
+    searchInput.addEventListener("input", render);
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>
